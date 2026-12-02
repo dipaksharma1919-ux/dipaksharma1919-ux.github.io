@@ -1,12 +1,34 @@
 <!DOCTYPE html>
-<html>
-  <head><meta name="google-site-verification" content="KaypEx5sF6ZbXYbx-KVRYf2DKcWss4WWqsALq5RMfPY" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="KaypEx5sF6ZbXYbx-KVRYf2DKcWss4WWqsALq5RMfPY" />
   <title>Apex Error Logger</title>
-  </head>
+</head>
 <body>
   <h1>Apex Error Logger</h1>
-  <p>Apex Error Logger is an internal tool used by our Salesforce package to
-     save Apex error log files to our own Google Drive for support purposes.
-     It is not a public application.</p>
+
+  <p>Apex Error Logger is part of a Salesforce package. When an Apex error
+     occurs in a Salesforce org that uses the package, it creates a plain-text
+     error log file and saves it to the developer's Google Drive, so the
+     support team can investigate and fix the problem.</p>
+
+  <h2>How it uses Google data</h2>
+  <ul>
+    <li>Scope used: <code>https://www.googleapis.com/auth/drive.file</code></li>
+    <li>The app only creates and reads files it created itself, inside one
+        folder named "Remote Apex Error Logs".</li>
+    <li>It cannot see or change any other files in Google Drive.</li>
+  </ul>
+
+  <h2>What each log file contains</h2>
+  <p>Apex class name, exception type, line number, error message, stack trace,
+     Salesforce org ID and org name, and the name and email of the Salesforce
+     user who hit the error.</p>
+
+  <p>No sign-in is needed to view this page.</p>
+
   <p><a href="privacy.html">Privacy Policy</a></p>
-</body></html>
+  <p>Contact: dipaksharma1919@gmail.com</p>
+</body>
+</html>
